@@ -152,22 +152,31 @@ server {
 
     server_name 175.4.50.58;
 
+    # 限制客户端请求体大小为 64 MiB
     client_max_body_size 64m;
 
     ssl_certificate /etc/letsencrypt/live/175.4.50.58/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/175.4.50.58/privkey.pem;
 
     location / {
-        proxy_pass http://127.0.0.1:8080/;
+        proxy_pass http://127.0.0.1:8080;
 
+        # 流式响应(SSE)相关适配
+        proxy_buffering         off;
+        proxy_cache             off;
+        proxy_request_buffering off;
+
+        # 向后端传递原始主机名、客户端 IP 和访问协议
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
 
+        # 支持 WebSocket 协议升级
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
     }
 }
+
 ```
