@@ -1,6 +1,5 @@
 `redis`
 ```bash
-
 sudo apt install redis-server
 sudo systemctl restart redis-server
 
@@ -15,7 +14,6 @@ TTL products:None:7:荧光
 redis-cli DEL key_name
 
 FLUSHDB
-
 ```
 
 `nginx`
@@ -31,7 +29,6 @@ sudo systemctl status nginx
 tail -f /var/log/nginx/error.log
 
 curl -I https://mini.msbiox.com/images/1.webp
-
 ```
 
 `Certbot`
@@ -44,7 +41,6 @@ sudo apt install certbot python3-certbot-nginx
 sudo certbot --nginx -d mini.msbiox.com
 
 sudo certbot delete --cert-name mini.msbiox.com
-
 ```
 `单公网IP申请SSL证书`
 ```bash
@@ -178,5 +174,4 @@ server {
         proxy_set_header Connection "upgrade";
     }
 }
-
 ```
