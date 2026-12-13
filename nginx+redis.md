@@ -144,7 +144,7 @@ server {
     }
 }
 
-
+`Sub2API Nginx Config`
 server {
     listen 443 ssl;
     listen [::]:443 ssl;
