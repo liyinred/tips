@@ -124,6 +124,9 @@ server {
 ```
 
 ```Perl
+# Nginx 默认会丢弃名称中含下划线的请求头（如 session_id），这会导致多账号环境下的粘性会话功能失效
+underscores_in_headers on;
+
 server {
     listen 80;
     listen [::]:80;
